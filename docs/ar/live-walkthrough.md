@@ -56,7 +56,7 @@
 افتح **Settings ← Misc ← Whats360 Order Alerts**. الصفحة فورم واحد فيه أربع بلوكات:
 الاتصال، التسليم، الأحداث، والرسائل + خريطة الحالات.
 
-![إعدادات Whats360 Order Alerts](images/2-settings.png)
+![إعدادات Whats360 Order Alerts](../images/2-settings.png)
 
 ### الاتصال
 
@@ -141,14 +141,14 @@ refunded=order_refunded
 
 ## الأوردر اللي عمل الصف في السجل
 
-![أوردرات Shopaholic](images/4-orders.png)
+![أوردرات Shopaholic](../images/4-orders.png)
 
 `WA-261214-171057` أوردر حقيقي في Shopaholic: حالته **New**، والتليفون `+201030741766`،
 والإجمالي `1499`. التليفون ده هو اللي الرسالة بتروح له، ومصدره خاصية `phone` في الأوردر.
 
 ## سجل الرسائل
 
-![سجل رسائل Whats360](images/3-messages.png)
+![سجل رسائل Whats360](../images/3-messages.png)
 
 كل إشعار البلجن بيحطه في الطابور بيبقى صف هنا، اتبعت أو ما اتبعتش. الأعمدة:
 
