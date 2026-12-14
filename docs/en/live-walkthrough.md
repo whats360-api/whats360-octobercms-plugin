@@ -2,15 +2,16 @@
 
 This walkthrough was written against a running October CMS 4.4.15 install with Shopaholic
 (Lovata.Shopaholic 1.33, Lovata.OrdersShopaholic 1.33) and the Whats360 plugins below.
-Every screenshot in this page comes from that live install, not from a mockup.
+Every screenshot in this page comes from that live install, not from a mockup. The copy the
+screenshots come from runs at `https://w360oct.alwaysdata.net/october` (plugin 1.0.1).
 
 Screenshots live in `docs/images/` and are referenced by file name, so the same page works
 on GitHub and in the printed PDF.
 
-- `1-backend.png` — the October backend after signing in.
-- `2-settings.png` — the Whats360 Order Alerts settings screen.
-- `3-messages.png` — the Whats360 Message Log with a real order in it.
-- `4-orders.png` — the Shopaholic order list showing the same order.
+- `2-backend.png` — the October backend after signing in.
+- `3-settings.png` — the Whats360 Order Alerts settings screen.
+- `4-messages.png` — the Whats360 Message Log with a real order in it.
+- `5-orders.png` — the Shopaholic order list showing the same order.
 
 ## What the plugin does
 
@@ -56,7 +57,7 @@ The plugin creates one table, `whats360_order_alerts_messages`, which holds the 
 Open **Settings → Misc → Whats360 Order Alerts**. The screen is one form with four blocks:
 Connection, Delivery, Events, and Messages + the status map.
 
-![Whats360 Order Alerts settings](../images/2-settings.png)
+![Whats360 Order Alerts settings](../images/3-settings.png)
 
 ### Connection
 
@@ -142,14 +143,14 @@ refunded=order_refunded
 
 ## The order that produced the log entry
 
-![Shopaholic orders](../images/4-orders.png)
+![Shopaholic orders](../images/5-orders.png)
 
-`WA-261214-171057` is a real Shopaholic order: status **New**, phone `+201030741766`,
-total `1499`. The phone is what the message goes to, taken from the order's `phone` property.
+`WA-261214-174050` is a real Shopaholic order on the test copy: status **New**, the
+customer's phone (masked in the screenshot), and total `1499`. The phone is what the message goes to, taken from the order's `phone` property.
 
 ## The message log
 
-![Whats360 message log](../images/3-messages.png)
+![Whats360 message log](../images/4-messages.png)
 
 Every alert the plugin queues is one row here, whether it was sent or not. The columns:
 
@@ -166,10 +167,12 @@ Every alert the plugin queues is one row here, whether it was sent or not. The c
 | **Message** | The exact text that was sent (or will be sent). |
 | **Reason** | The error, when a call failed. |
 
-The row in the screenshot is `queued` with **cURL error 7** in Reason. That is the host
-refusing the outbound connection to `whats360.live:443`, not a plugin fault: this test
-account runs on free hosting that blocks outgoing connections. On a host that allows
-outbound HTTPS the same row goes to `sent` and HTTP `200`.
+The row in the screenshot is `sent`: one attempt, and HTTP `200` from Whats360. The order is
+real on October CMS 4.4.15 and the message went out to the customer's phone.
+
+If the host blocks the outbound connection to `whats360.live:443`, the row stays `queued`
+with **cURL error 7** in Reason. That is a host limit, not a plugin fault; the fix is a host
+that allows outbound HTTPS.
 
 ## Troubleshooting
 
