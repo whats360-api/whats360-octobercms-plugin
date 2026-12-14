@@ -1,93 +1,11 @@
 {
-  "kind": "whats360.octobercms.entity",
   "schema": 1,
-  "exported_for": "Whats360 Order Alerts 1.0.1",
-  "manifest": {
-    "schema": 1,
-    "name": "Whats360 Order Alerts",
-    "id": "Whats360.OrderAlerts",
-    "version": "1.0.1",
-    "author": {
-      "name": "Whats360",
-      "code": "Whats360",
-      "email": "info@whats360.live",
-      "website": "https://whats360.live"
-    },
-    "license": "GPL-3.0-or-later",
-    "platform": {
-      "name": "October CMS",
-      "requires": "4.x",
-      "php": ">=8.2"
-    },
-    "namespace": "Whats360\\OrderAlerts",
-    "plugins": [
-      {
-        "id": "Whats360.OrderAlerts",
-        "path": "plugins/whats360/orderalerts",
-        "requires": []
-      },
-      {
-        "id": "Whats360.Shopaholic",
-        "path": "plugins/whats360/shopaholic",
-        "requires": [
-          "Whats360.OrderAlerts",
-          "Lovata.Shopaholic",
-          "Lovata.OrdersShopaholic"
-        ]
-      }
-    ],
-    "events": [
-      "order_created",
-      "order_confirmed",
-      "order_shipped",
-      "order_delivered",
-      "order_cancelled",
-      "order_refunded"
-    ],
-    "placeholders": [
-      "order_number",
-      "order_total",
-      "order_currency",
-      "customer_name",
-      "site_name",
-      "order_status",
-      "order_url"
-    ],
-    "service": {
-      "endpoint": "GET {base}/send-text",
-      "parameters": [
-        "instance_id",
-        "jid",
-        "msg",
-        "token"
-      ],
-      "default_base": "https://whats360.live/api/v1",
-      "note": "instance_id is the account's instance name as the API lists it (GET /instances), not the phone number and not the device's display name."
-    },
-    "tables": [
-      "whats360_order_alerts_messages"
-    ],
-    "commands": [
-      "whats360:alerts:send"
-    ],
-    "screens": [
-      "settings:connection",
-      "settings:delivery",
-      "settings:events",
-      "settings:messages",
-      "settings:status-map",
-      "log:messages"
-    ],
-    "secrets": {
-      "stored": [
-        "api_token"
-      ],
-      "where": "the October settings record whats360_order_alerts_settings",
-      "excluded_from": [
-        "message log",
-        "exports",
-        "this repository"
-      ]
-    }
-  }
+  "kind": "october-plugin-package",
+  "plugin": "Whats360.OrderAlerts",
+  "version": "1.0.1",
+  "license": "GPL-3.0-or-later",
+  "records_exported": false,
+  "runtime_configuration_exported": false,
+  "archive": "whats360-order-alerts-1.0.1.zip",
+  "source_layout": "plugins/whats360/orderalerts/"
 }

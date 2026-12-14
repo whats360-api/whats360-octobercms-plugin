@@ -1,0 +1,62 @@
+<?php $pdf = 'https://github.com/whats360-api/whats360-octobercms-orderalerts/blob/main/docs/whats360-order-alerts-ar.pdf'; ?>
+<div dir="rtl" style="max-width:900px;line-height:1.9;font-size:14px">
+    <h2 style="margin-top:0">دليل الاستخدام السريع</h2>
+    <p>
+        البلجن بيبني رسالة واتساب قصيرة من بيانات الأوردر ويسلّمها لحسابك في Whats360.
+        مفيش أي رسالة بتخرج قبل ما تحفظ التوكن وتشغّل الحدث اللي عايزه.
+        <a href="<?= $pdf ?>" target="_blank" rel="noopener"><strong>الدليل المصوّر الكامل (PDF)</strong></a>
+        <a href="https://github.com/whats360-api/whats360-octobercms-shopaholic/blob/main/docs/whats360-shopaholic-ar.pdf" target="_blank" rel="noopener">دليل محوّل Shopaholic (PDF)</a>
+    </p>
+    <h3>1. الإعدادات</h3>
+    <p>من <strong>Settings ← Whats360 ← Whats360 Order Alerts</strong>:</p>
+    <table class="table table-striped" style="width:100%">
+        <thead><tr><th style="width:28%">الحقل</th><th>الشرح</th></tr></thead>
+        <tbody>
+        <tr><td>API token</td><td>توكن حسابك من لوحة Whats360. الخانة بتبان فاضية بعد الحفظ. ما تشاركش قيمة التوكن.</td></tr>
+        <tr><td>Device</td><td>الـinstance id من لوحة Whats360 (زي <code>demo-device</code>)، مش رقم تليفون.</td></tr>
+        <tr><td>Service address</td><td>الافتراضي <code>https://whats360.live/api/v1</code>.</td></tr>
+        <tr><td>Country code</td><td>أرقام بتتضاف قبل رقم محلي يبدأ بـ<code>0</code>.</td></tr>
+        <tr><td>Timeout</td><td>أقصى مدة لنداء HTTP واحد. الافتراضي 20 ثانية.</td></tr>
+        <tr><td>Send immediately</td><td>يبعت في نفس الطلب اللي حفظ الأوردر، أو يستنى الـscheduler.</td></tr>
+        <tr><td>Attempts / Minutes between attempts</td><td>عدد المحاولات والانتظار المتزايد بينها.</td></tr>
+        </tbody>
+    </table>
+    <h3>2. الأحداث الستة</h3>
+    <ul>
+        <li><code>order_created</code> — أوردر جديد بيتحفظ.</li>
+        <li><code>order_confirmed</code> / <code>order_shipped</code> / <code>order_delivered</code> / <code>order_cancelled</code> / <code>order_refunded</code> — لما الأوردر ينتقل لحالة مربوطة بالمفتاح في خريطة الحالات.</li>
+    </ul>
+    <h3>3. خريطة حالات الأوردر</h3>
+    <p>سطر لكل حالة مكتوب <code>code=event_key</code>، والكود من Shopaholic مش الاسم المترجم:</p>
+    <pre style="direction:ltr;text-align:left">new=order_created
+processing=order_confirmed
+shipped=order_shipped
+delivered=order_delivered
+cancelled=order_cancelled
+refunded=order_refunded</pre>
+    <h3>4. المتغيرات في نص الرسالة</h3>
+    <table class="table table-striped" style="width:100%">
+        <thead><tr><th style="width:34%">المتغير</th><th>قيمته</th></tr></thead>
+        <tbody>
+        <tr><td><code>{order_number}</code></td><td>رقم الأوردر زي ما المتجر بيعرضه.</td></tr>
+        <tr><td><code>{order_total}</code></td><td>الإجمالي، رقمين عشريين، من غير رمز العملة.</td></tr>
+        <tr><td><code>{order_currency}</code></td><td>كود العملة على الأوردر.</td></tr>
+        <tr><td><code>{customer_name}</code></td><td>اسم العميل من الأوردر أو من المستخدم.</td></tr>
+        <tr><td><code>{site_name}</code></td><td>اسم الـmultisite أو اسم التطبيق.</td></tr>
+        <tr><td><code>{order_status}</code></td><td>كود حالة الأوردر لحظة الحدث.</td></tr>
+        <tr><td><code>{order_url}</code></td><td>لينك الأوردر لما المحوّل يقدر يبنيه.</td></tr>
+        </tbody>
+    </table>
+    <h3>5. حل المشاكل</h3>
+    <table class="table table-striped" style="width:100%">
+        <thead><tr><th style="width:34%">اللي بتشوفه</th><th>تعمل إيه</th></tr></thead>
+        <tbody>
+        <tr><td>خانة التوكن فاضية بعد الحفظ</td><td>طبيعي. اكتب توكن جديد بس لو عايز تستبدله.</td></tr>
+        <tr><td><code>instance not found</code></td><td>خانة Device فيها رقم تليفون بدل الـinstance id.</td></tr>
+        <tr><td><code>cURL error 7</code></td><td>الاستضافة بتقفل الاتصال الخارجي. عيب استضافة مش بلجن.</td></tr>
+        <tr><td>الصف فاضل <code>queued</code></td><td>شغّل <code>php artisan whats360:alerts:send</code>.</td></tr>
+        <tr><td>مفيش رسالة لأوردر جديد</td><td>الحدث مقفول، أو الأوردر من غير خاصية <code>phone</code>.</td></tr>
+        </tbody>
+    </table>
+    <p style="margin-top:18px">سجل كل إشعار: <strong>Whats360 ← سجل الرسائل</strong>. الرسائل نص حر، مفيش قوالب ميتا ولا Phone Number ID.</p>
+</div>

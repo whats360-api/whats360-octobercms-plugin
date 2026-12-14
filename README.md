@@ -137,3 +137,9 @@ the exact run.
 ## Licence
 
 GPL-3.0-or-later. See `LICENSE.md`.
+
+## Standalone repositories and full guides
+
+- [Whats360 Order Alerts base plugin](https://github.com/whats360-api/whats360-octobercms-orderalerts) · [Arabic illustrated guide](docs/1-whats360-order-alerts-ar.pdf)
+- [Shopaholic adapter](https://github.com/whats360-api/whats360-octobercms-shopaholic) · [Arabic illustrated guide](docs/whats360-shopaholic-ar.pdf)
+- [Source-only distribution ZIPs and entity JSON](dist/)

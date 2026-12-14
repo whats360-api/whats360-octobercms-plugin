@@ -64,6 +64,22 @@ class Plugin extends PluginBase
         ];
     }
 
+    public function registerNavigation()
+    {
+        return [
+            'whats360-orderalerts' => [
+                'label' => 'Whats360',
+                'url' => Backend::url('whats360/orderalerts/guide'),
+                'icon' => 'icon-comments',
+                'permissions' => ['whats360.order_alerts.manage'],
+                'sideMenu' => [
+                    'guide' => ['label' => 'Usage Guide', 'url' => Backend::url('whats360/orderalerts/guide'), 'icon' => 'icon-book'],
+                    'messages' => ['label' => 'Message Log', 'url' => Backend::url('whats360/orderalerts/messages'), 'icon' => 'icon-list'],
+                ],
+            ],
+        ];
+    }
+
     public function registerSchedule($schedule)
     {
         $schedule->command('whats360:alerts:send')->everyMinute()->withoutOverlapping();
