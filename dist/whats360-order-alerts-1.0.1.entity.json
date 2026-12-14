@@ -3,7 +3,6 @@
   "kind": "october-plugin-package",
   "plugin": "Whats360.OrderAlerts",
   "version": "1.0.1",
-  "license": "GPL-3.0-or-later",
   "records_exported": false,
   "runtime_configuration_exported": false,
   "archive": "whats360-order-alerts-1.0.1.zip",

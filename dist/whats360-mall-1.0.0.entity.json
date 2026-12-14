@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "kind": "october-plugin-package",
+  "plugin": "Whats360.Mall",
+  "version": "1.0.0",
+  "records_exported": false,
+  "runtime_configuration_exported": false,
+  "archive": "whats360-mall-1.0.0.zip",
+  "source_layout": "plugins/whats360/mall/"
+}

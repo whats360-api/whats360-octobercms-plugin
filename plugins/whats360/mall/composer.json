@@ -1,0 +1,13 @@
+{
+  "name": "whats360/mall-plugin",
+  "description": "OFFLINE Mall adapter for Whats360 Order Alerts.",
+  "type": "october-plugin",
+  "license": "GPL-3.0-only",
+  "require": {
+    "php": "^8.2",
+    "composer/installers": "^2.0",
+    "whats360/orderalerts-plugin": "^1.0.1",
+    "offline/oc-mall-plugin": "^3.8.49"
+  },
+  "extra": { "installer-name": "mall" }
+}
