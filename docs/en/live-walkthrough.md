@@ -56,7 +56,7 @@ The plugin creates one table, `whats360_order_alerts_messages`, which holds the 
 Open **Settings → Misc → Whats360 Order Alerts**. The screen is one form with four blocks:
 Connection, Delivery, Events, and Messages + the status map.
 
-![Whats360 Order Alerts settings](images/2-settings.png)
+![Whats360 Order Alerts settings](../images/2-settings.png)
 
 ### Connection
 
@@ -142,14 +142,14 @@ refunded=order_refunded
 
 ## The order that produced the log entry
 
-![Shopaholic orders](images/4-orders.png)
+![Shopaholic orders](../images/4-orders.png)
 
 `WA-261214-171057` is a real Shopaholic order: status **New**, phone `+201030741766`,
 total `1499`. The phone is what the message goes to, taken from the order's `phone` property.
 
 ## The message log
 
-![Whats360 message log](images/3-messages.png)
+![Whats360 message log](../images/3-messages.png)
 
 Every alert the plugin queues is one row here, whether it was sent or not. The columns:
 
