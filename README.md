@@ -109,8 +109,9 @@ to the service address. Nothing else leaves the site.
 
 October CMS v4.4.15, PHP 8.3, Shopaholic 1.33.0, Orders for Shopaholic 1.33.2.
 An order was created and its status changed, and both alerts reached the send
-path with the message, recipient and device the plugin built. See
-`docs/TESTING.md` for the exact run.
+path. A real order was then sent through the live Whats360 API and the service
+answered HTTP 200 with `Message sent successfully!`. See `docs/TESTING.md` for
+the exact run.
 
 ## Licence
 
