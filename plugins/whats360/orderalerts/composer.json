@@ -1,0 +1,9 @@
+{
+    "name": "whats360/order-alerts-plugin",
+    "type": "october-plugin",
+    "description": "Sends a WhatsApp message when an order is created or its status changes.",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "composer/installers": "~1.0"
+    }
+}

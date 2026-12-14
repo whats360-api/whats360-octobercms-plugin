@@ -1,0 +1,128 @@
+tabs:
+    fields:
+        connection_section:
+            label: whats360.orderalerts::lang.settings.connection
+            type: section
+        api_token:
+            label: whats360.orderalerts::lang.settings.api_token
+            type: password
+            span: left
+            comment: whats360.orderalerts::lang.settings.api_token_comment
+        device_id:
+            label: whats360.orderalerts::lang.settings.device_id
+            type: text
+            span: right
+            comment: whats360.orderalerts::lang.settings.device_id_comment
+        base_url:
+            label: whats360.orderalerts::lang.settings.base_url
+            type: text
+            span: left
+            default: https://whats360.live/api/v1
+        country_code:
+            label: whats360.orderalerts::lang.settings.country_code
+            type: text
+            span: right
+            comment: whats360.orderalerts::lang.settings.country_code_comment
+        allow_local_endpoint:
+            label: whats360.orderalerts::lang.settings.allow_local_endpoint
+            type: switch
+            span: left
+            comment: whats360.orderalerts::lang.settings.allow_local_endpoint_comment
+        timeout:
+            label: whats360.orderalerts::lang.settings.timeout
+            type: number
+            span: right
+            default: 20
+
+        delivery_section:
+            label: whats360.orderalerts::lang.settings.delivery
+            type: section
+        send_immediately:
+            label: whats360.orderalerts::lang.settings.send_immediately
+            type: switch
+            span: left
+            default: true
+            comment: whats360.orderalerts::lang.settings.send_immediately_comment
+        max_attempts:
+            label: whats360.orderalerts::lang.settings.max_attempts
+            type: number
+            span: right
+            default: 3
+        retry_delay:
+            label: whats360.orderalerts::lang.settings.retry_delay
+            type: number
+            span: left
+            default: 5
+            comment: whats360.orderalerts::lang.settings.retry_delay_comment
+
+        events_section:
+            label: whats360.orderalerts::lang.settings.events
+            type: section
+        enable_created:
+            label: whats360.orderalerts::lang.events.order_created
+            type: switch
+            span: left
+            default: true
+        enable_confirmed:
+            label: whats360.orderalerts::lang.events.order_confirmed
+            type: switch
+            span: right
+            default: false
+        enable_shipped:
+            label: whats360.orderalerts::lang.events.order_shipped
+            type: switch
+            span: left
+            default: false
+        enable_delivered:
+            label: whats360.orderalerts::lang.events.order_delivered
+            type: switch
+            span: right
+            default: false
+        enable_cancelled:
+            label: whats360.orderalerts::lang.events.order_cancelled
+            type: switch
+            span: left
+            default: false
+        enable_refunded:
+            label: whats360.orderalerts::lang.events.order_refunded
+            type: switch
+            span: right
+            default: false
+
+        templates_section:
+            label: whats360.orderalerts::lang.settings.templates
+            type: section
+            comment: whats360.orderalerts::lang.settings.templates_comment
+        template_order_created:
+            label: whats360.orderalerts::lang.events.order_created
+            type: textarea
+            size: small
+        template_order_confirmed:
+            label: whats360.orderalerts::lang.events.order_confirmed
+            type: textarea
+            size: small
+        template_order_shipped:
+            label: whats360.orderalerts::lang.events.order_shipped
+            type: textarea
+            size: small
+        template_order_delivered:
+            label: whats360.orderalerts::lang.events.order_delivered
+            type: textarea
+            size: small
+        template_order_cancelled:
+            label: whats360.orderalerts::lang.events.order_cancelled
+            type: textarea
+            size: small
+        template_order_refunded:
+            label: whats360.orderalerts::lang.events.order_refunded
+            type: textarea
+            size: small
+
+        mapping_section:
+            label: whats360.orderalerts::lang.settings.mapping
+            type: section
+        status_map:
+            label: whats360.orderalerts::lang.settings.status_map
+            type: textarea
+            size: small
+            comment: whats360.orderalerts::lang.settings.status_map_comment

@@ -1,0 +1,9 @@
+{
+    "name": "whats360/shopaholic-plugin",
+    "type": "october-plugin",
+    "description": "Shopaholic adapter for Whats360 Order Alerts.",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "composer/installers": "~1.0"
+    }
+}

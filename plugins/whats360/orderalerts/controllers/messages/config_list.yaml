@@ -1,0 +1,11 @@
+title: whats360.orderalerts::lang.log.title
+list: $/whats360/orderalerts/models/message/columns.yaml
+modelClass: Whats360\OrderAlerts\Models\Message
+noRecordsMessage: whats360.orderalerts::lang.log.empty
+recordsPerPage: 30
+showSetup: false
+showCheckboxes: false
+showSorting: true
+defaultSort:
+    column: id
+    direction: desc

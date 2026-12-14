@@ -1,0 +1,34 @@
+columns:
+    id:
+        label: whats360.orderalerts::lang.log.id
+        width: 60px
+    created_at:
+        label: whats360.orderalerts::lang.log.created_at
+        type: datetime
+        width: 140px
+    event_key:
+        label: whats360.orderalerts::lang.log.event
+        width: 130px
+    order_number:
+        label: whats360.orderalerts::lang.log.order_number
+        width: 110px
+    recipient:
+        label: whats360.orderalerts::lang.log.recipient
+        width: 120px
+    status:
+        label: whats360.orderalerts::lang.log.status
+        width: 90px
+    attempts:
+        label: whats360.orderalerts::lang.log.attempts
+        width: 70px
+    http_code:
+        label: whats360.orderalerts::lang.log.http_code
+        width: 70px
+    message:
+        label: whats360.orderalerts::lang.log.message
+        type: text
+        searchable: true
+    error:
+        label: whats360.orderalerts::lang.log.error
+        type: text
+        searchable: true

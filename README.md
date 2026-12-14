@@ -1,0 +1,117 @@
+# Whats360 Order Alerts for October CMS
+
+Sends a WhatsApp message to the store owner when an order is created or its
+status changes, using the Whats360 API. Free and open source, GPL-3.0-or-later.
+
+The repository holds two plugins:
+
+| Plugin | What it does |
+| --- | --- |
+| `whats360/orderalerts` (`Whats360.OrderAlerts`) | Settings, message templates, the send queue with retries, and the read-only message log. |
+| `whats360/shopaholic` (`Whats360.Shopaholic`) | Adapter for Shopaholic. Reads the order, works out which of the six events happened, and hands it to the base plugin. |
+
+A store on another e-commerce plugin needs one small adapter of its own; the
+base plugin does not change.
+
+## Requirements
+
+- October CMS 4.x (tested on v4.4.15) and PHP 8.2 or newer.
+- A Whats360 account with a connected device, its API token and the device id.
+- For the adapter: Shopaholic (`Lovata.Shopaholic`) and Orders for Shopaholic
+  (`Lovata.OrdersShopaholic`).
+
+## Installation
+
+Copy the two plugin folders into the project:
+
+```
+plugins/whats360/orderalerts
+plugins/whats360/shopaholic
+```
+
+then run:
+
+```
+php artisan october:migrate
+```
+
+The plugins appear under **Settings → Whats360**. Only `order_created` is
+switched on after install.
+
+## Settings
+
+**Connection** — API token, device id, service address (default
+`https://whats360.live/api/v1`), country code, timeout.
+
+**Delivery** — send immediately or wait for the scheduler, attempts per message,
+minutes between attempts.
+
+**Events** — one switch per event.
+
+**Messages** — one template per event. Placeholders: `{order_number}`,
+`{order_total}`, `{order_currency}`, `{customer_name}`, `{site_name}`,
+`{order_status}`, `{order_url}`. An empty box uses the built-in default.
+
+**Order status map** — one line per store status, as `code=event_key`:
+
+```
+in_progress=order_confirmed
+complete=order_delivered
+canceled=order_cancelled
+```
+
+A status with no line sends nothing. The adapter matches on the Shopaholic
+status `code` (falling back to its name).
+
+## The six events
+
+| Event key | Switch | Fires when |
+| --- | --- | --- |
+| `order_created` | `enable_created` (on by default) | The order is saved for the first time |
+| `order_confirmed` | `enable_confirmed` | The mapped status is set |
+| `order_shipped` | `enable_shipped` | The mapped status is set |
+| `order_delivered` | `enable_delivered` | The mapped status is set |
+| `order_cancelled` | `enable_cancelled` | The mapped status is set |
+| `order_refunded` | `enable_refunded` | The mapped status is set |
+
+## Sending
+
+Every alert is a row in `whats360_order_alerts_messages`, with its status,
+attempts, the HTTP code and the answer the service gave. A message is tried as
+soon as the event happens, and the scheduler retries the ones that failed:
+
+```
+php artisan whats360:alerts:send
+```
+
+The plugin registers that command on the scheduler every minute, so the usual
+October cron entry is enough. A refusal leaves the next attempt free; a send the
+service accepted is never repeated, and two events on one order that would send
+exactly the same words send once.
+
+The message log is read only, under **Settings → Whats360 → Whats360 Message
+Log**.
+
+## Guards
+
+The send path refuses an address that is not `https`, an address that resolves
+to a loopback, private or reserved host, and it never follows a redirect. The
+API token is stripped from anything the plugin stores or shows. The "allow a
+local service address" switch exists for testing only and turns those address
+checks off.
+
+## What leaves the site
+
+The recipient, the message text and the device id, with the account token, go
+to the service address. Nothing else leaves the site.
+
+## Tested
+
+October CMS v4.4.15, PHP 8.3, Shopaholic 1.33.0, Orders for Shopaholic 1.33.2.
+An order was created and its status changed, and both alerts reached the send
+path with the message, recipient and device the plugin built. See
+`docs/TESTING.md` for the exact run.
+
+## Licence
+
+GPL-3.0-or-later. See `LICENSE.md`.
