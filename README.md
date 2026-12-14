@@ -13,6 +13,13 @@ The repository holds two plugins:
 A store on another e-commerce plugin needs one small adapter of its own; the
 base plugin does not change.
 
+## Documentation
+
+- [Live walkthrough (English)](docs/en/live-walkthrough.md) — every setting, every
+  placeholder, the message log and a troubleshooting table, with screenshots taken from a
+  running October install.
+- [دليل مصوّر بالعربية](docs/ar/live-walkthrough.md) — نفس الشرح بالعربي مع الصور.
+
 ## Requirements
 
 - October CMS 4.x (tested on v4.4.15) and PHP 8.2 or newer.
