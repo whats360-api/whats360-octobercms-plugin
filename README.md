@@ -40,8 +40,13 @@ switched on after install.
 
 ## Settings
 
-**Connection** — API token, device id, service address (default
+**Connection** — API token, device, service address (default
 `https://whats360.live/api/v1`), country code, timeout.
+
+The device is the `instance_id` the API expects, which is the instance name the
+API lists for the account (`GET /instances`), for example `whats360user`. It is
+not the phone number and not the name on the device card; a phone number there
+comes back as `instance not found`.
 
 **Delivery** — send immediately or wait for the scheduler, attempts per message,
 minutes between attempts.
@@ -112,6 +117,15 @@ An order was created and its status changed, and both alerts reached the send
 path. A real order was then sent through the live Whats360 API and the service
 answered HTTP 200 with `Message sent successfully!`. See `docs/TESTING.md` for
 the exact run.
+
+## More documentation
+
+- `manifest.json` — the plugin's identity, requirements, events and the service
+  contract, in one file.
+- `docs/en/screens.md` and `docs/ar/screens.md` — every screen and every field.
+- `docs/en/install-shared-hosting.md` and `docs/ar/install-shared-hosting.md` —
+  installing on a shared PHP host.
+- `docs/TESTING.md` — what was run, and what it answered.
 
 ## Licence
 
